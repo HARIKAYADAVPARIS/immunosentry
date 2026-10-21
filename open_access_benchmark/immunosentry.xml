@@ -1,0 +1,68 @@
+<tool id="immunosentry_validate" name="ImmunoSentry Multi-Omic irAE Risk Index" version="2.1.0">
+    <description>R-based research script compatible with R workflows for calculating an uncalibrated irAE risk index from multi-omic patient profiles</description>
+    <requirements>
+        <requirement type="package" version="4.3.1">r-base</requirement>
+    </requirements>
+    <command detect_errors="exit_code"><![CDATA[
+        Rscript -e '
+            source("${__tool_directory__}/immunosentry_validate.R")
+            input_df <- read.csv("${input_cohort}", stringsAsFactors = FALSE, check.names = FALSE)
+            res <- predict_irae_risk(input_df)
+            
+            # Format tabular benchmark output
+            out_df <- data.frame(
+                patient_id = sapply(res, function(x) x$patient_id),
+                uncalibrated_risk_index = sapply(res, function(x) x$uncalibrated_risk_index),
+                risk_tier = sapply(res, function(x) x$risk_tier),
+                shap_baseline = sapply(res, function(x) x$shap_decomposition$regimen_baseline),
+                shap_hla = sapply(res, function(x) x$shap_decomposition$hla_genotypes),
+                shap_rna = sapply(res, function(x) x$shap_decomposition$transcriptomics),
+                shap_cytokines = sapply(res, function(x) x$shap_decomposition$cytokines),
+                shap_microbiome = sapply(res, function(x) x$shap_decomposition$microbiome),
+                shap_clinical = sapply(res, function(x) x$shap_decomposition$clinical_covariates),
+                colitis_vuln_pct = sapply(res, function(x) x$organ_vulnerability_index$colitis_pct),
+                dermatitis_vuln_pct = sapply(res, function(x) x$organ_vulnerability_index$dermatitis_pct),
+                hypophysitis_vuln_pct = sapply(res, function(x) x$organ_vulnerability_index$hypophysitis_pct),
+                hepatitis_vuln_pct = sapply(res, function(x) x$organ_vulnerability_index$hepatitis_pct),
+                pneumonitis_vuln_pct = sapply(res, function(x) x$organ_vulnerability_index$pneumonitis_pct),
+                stringsAsFactors = FALSE
+            )
+            write.csv(out_df, file = "${output_benchmark}", row.names = FALSE, quote = TRUE)
+        '
+    ]]></command>
+    <inputs>
+        <param name="input_cohort" type="data" format="csv" label="Patient Multi-Omic CSV Vector" 
+               help="CSV file containing mandatory columns: patient_id, regimen, hla_b27, hla_drb1_1101, lcp1_zscore, adpgk_zscore, il6_pg_ml, tnfa_pg_ml, f_prausnitzii_pct, fb_ratio, age, prior_autoimmune. Values must satisfy biological bounds (e.g., age [0-120], F. prausnitzii [0-100%])." />
+    </inputs>
+    <outputs>
+        <data name="output_benchmark" format="csv" label="${tool.name} on ${on_string}: Validation Report" />
+    </outputs>
+    <tests>
+        <test>
+            <param name="input_cohort" value="test_cohort.csv" ftype="csv" />
+            <output name="output_benchmark" file="expected_benchmark.csv" />
+        </test>
+    </tests>
+    <help><![CDATA[
+.. class:: infomark
+
+**Notice: Research-Use-Only (RUO)**
+
+This tool runs an R-based research script compatible with R workflows to calculate an **Uncalibrated Risk Index** (scale 0.01 to 0.99) and additive SHAP attribution offsets across five multi-omic layers (HLA immunogenetics, baseline tumor transcriptomics, inflammatory serum cytokines, gut microbiome composition, and host clinical covariates).
+
+**TRIPOD+AI and Methodological Transparency:**
+- The resulting metric is an **Uncalibrated Risk Index**, NOT a validated clinical probability.
+- Input data undergoes strict validation: mandatory fields (HLA_B27, F_prausnitzii, IL_6, etc.) are strictly checked, and impossible biological bounds (such as age < 0 or > 120, or negative cytokine levels) trigger script termination (`stop()`) rather than silent zero-filling.
+- Synthetic demonstration vectors (such as PT-SKCM-1001) are provided strictly for software smoke-testing.
+    ]]></help>
+    <citations>
+        <citation type="bibtex">
+            @article{immunosentry2026,
+                title={ImmunoSentry: Multi-Omic Explainable AI Statistical Validation Framework for Immune-Related Adverse Events},
+                author={ImmunoSentry Consortium},
+                journal={Open-Access Research Benchmark},
+                year={2026}
+            }
+        </citation>
+    </citations>
+</tool>

@@ -1,4 +1,7 @@
-import { BookOpen, Info, Target, Zap, ShieldCheck, ChevronRight, FileText, BarChart3, Microscope, Lock } from "lucide-react";
+import { useState } from "react";
+import { BookOpen, Info, Target, Zap, ShieldCheck, ChevronRight, FileText, BarChart3, Microscope, Lock, BookmarkCheck, ExternalLink, Dna } from "lucide-react";
+import { LIVING_LITERATURE_NODES, LiteratureNode } from "../lib/literatureKnowledgeBase";
+import { EvidenceNodeModal } from "./EvidenceNodeModal";
 
 const BIOMARKERS = [
   {
@@ -34,6 +37,13 @@ const BIOMARKERS = [
 ];
 
 export function KnowledgeBase() {
+  const [selectedNode, setSelectedNode] = useState<LiteratureNode | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleOpenNode = (node: LiteratureNode) => {
+    setSelectedNode(node);
+    setIsModalOpen(true);
+  };
   return (
     <section id="knowledge" className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -62,6 +72,71 @@ export function KnowledgeBase() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Living Literature Node Directory */}
+        <div className="mt-20 pt-16 border-t border-gray-100">
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-50 text-indigo-700 border border-indigo-100 mb-3">
+              <BookmarkCheck className="w-3.5 h-3.5 text-indigo-600" />
+              Living Knowledge Base Architecture
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 font-display">
+              Direct Clinical Literature Citation Nodes
+            </h3>
+            <p className="mt-2 text-sm text-gray-500 max-w-2xl mx-auto">
+              Every SHAP feature weight in ImmunoSentry is mathematically linked to peer-reviewed clinical trial publications, PMIDs, hazard ratios, and ESMO/ASCO consensus guidelines.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {Object.values(LIVING_LITERATURE_NODES).map((node) => {
+              const primaryCitation = node.citations[0];
+              return (
+                <div
+                  key={node.id}
+                  onClick={() => handleOpenNode(node)}
+                  className="p-6 rounded-2xl border border-gray-200 bg-white hover:border-indigo-400 hover:shadow-lg transition-all cursor-pointer group flex flex-col justify-between"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-100">
+                        {node.category}
+                      </span>
+                      {primaryCitation.hazardRatio && (
+                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">
+                          {primaryCitation.hazardRatio}
+                        </span>
+                      )}
+                    </div>
+
+                    <h4 className="text-base font-bold text-gray-900 group-hover:text-indigo-600 transition-colors">
+                      {node.displayName}
+                    </h4>
+
+                    <p className="text-xs text-gray-500 line-clamp-2 leading-relaxed">
+                      {node.clinicalImpactSummary}
+                    </p>
+
+                    <div className="pt-2 border-t border-gray-100 space-y-1.5 text-xs text-gray-700">
+                      <div className="flex items-center gap-1.5 text-[11px] font-semibold text-indigo-900">
+                        <BookOpen className="w-3.5 h-3.5 text-indigo-600 flex-shrink-0" />
+                        <span className="truncate">{primaryCitation.journal} ({primaryCitation.year}): {primaryCitation.authors}</span>
+                      </div>
+                      <div className="text-[10px] text-gray-400 font-mono">
+                        PMID: {primaryCitation.pmid} • {primaryCitation.evidenceLevel.split(" ")[0]} {primaryCitation.evidenceLevel.split(" ")[1]}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-5 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-indigo-600">
+                    <span>Inspect Evidence Node</span>
+                    <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         <div className="mt-16 p-8 bg-indigo-900 rounded-3xl text-white relative overflow-hidden">
@@ -136,6 +211,13 @@ export function KnowledgeBase() {
           </div>
         </div>
       </div>
+
+      {/* Living Literature Node Modal */}
+      <EvidenceNodeModal
+        node={selectedNode}
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+      />
     </section>
   );
 }

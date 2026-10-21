@@ -277,22 +277,34 @@ export function ValidationResult() {
                         data={result.featureImportance}
                         margin={{ top: 5, right: 20, left: 20, bottom: 5 }}
                       >
-                        <XAxis type="number" hide />
+                        <XAxis 
+                          type="number" 
+                          domain={[-35, 90]} 
+                          tick={{ fill: '#a5b4fc', fontSize: 10 }}
+                          tickFormatter={(v) => `${v > 0 ? `+${v}%` : `${v}%`}`}
+                        />
                         <YAxis 
                           dataKey="feature" 
                           type="category" 
-                          width={80} 
-                          tick={{ fill: '#a5b4fc', fontSize: 10 }}
+                          width={110} 
+                          tick={{ fill: '#c7d2fe', fontSize: 10, fontWeight: 500 }}
                           axisLine={false}
                           tickLine={false}
                         />
                         <Tooltip 
                           cursor={{ fill: 'rgba(255,255,255,0.05)' }}
                           contentStyle={{ backgroundColor: '#1e1b4b', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px', color: '#fff' }}
+                          formatter={(v: any) => [
+                            `${Number(v) > 0 ? `+${v}% (Risk Driver)` : `${v}% (Protective Offset)`}`,
+                            'SHAP Offset'
+                          ]}
                         />
-                        <Bar dataKey="weight" radius={[0, 4, 4, 0]}>
+                        <Bar dataKey="weight" radius={[4, 4, 4, 4]}>
                           {result.featureImportance?.map((entry: any, index: number) => (
-                            <Cell key={`cell-${index}`} fill={entry.weight > 50 ? '#10b981' : '#6366f1'} />
+                            <Cell 
+                              key={`cell-${index}`} 
+                              fill={entry.weight < 0 ? '#10b981' : entry.weight >= 40 ? '#f43f5e' : '#6366f1'} 
+                            />
                           ))}
                         </Bar>
                       </BarChart>

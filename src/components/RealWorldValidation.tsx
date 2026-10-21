@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { Link } from "react-router-dom";
 import { 
   Database, 
   BarChart3, 
@@ -16,7 +17,10 @@ import {
   Info,
   TrendingUp,
   ShieldCheck,
-  Play
+  Play,
+  Code2,
+  FileCode,
+  Download
 } from "lucide-react";
 import { 
   LineChart, 
@@ -542,6 +546,26 @@ export function RealWorldValidation() {
                       Consistent retrospective performance across tumor types and ICI regimens. All validation performed on publicly available datasets via cBioPortal (Cerami et al. 2012). 
                       <span className="block mt-2 font-bold text-indigo-600">Technical evaluation ongoing with Gustave Roussy prospective cohort.</span>
                     </p>
+
+                    {/* Open Access Banner within RealWorldValidation */}
+                    <div className="mt-8 pt-6 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-50 p-6 rounded-2xl border border-gray-200/80">
+                      <div className="flex items-center gap-3">
+                        <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl border border-indigo-100">
+                          <Code2 className="w-5 h-5" />
+                        </div>
+                        <div>
+                          <div className="text-xs font-bold uppercase tracking-wider text-indigo-600">Reproducibility & Open Science</div>
+                          <div className="text-sm font-bold text-gray-900">Run the CheckMate-067 Validation Engine in R or Galaxy</div>
+                          <div className="text-xs text-gray-500">Apache 2.0 open-source code and 5-patient test cohort ready for download.</div>
+                        </div>
+                      </div>
+                      <Link
+                        to="/open-access"
+                        className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center gap-1.5 flex-shrink-0"
+                      >
+                        <FileCode className="w-4 h-4" /> Open-Access Suite
+                      </Link>
+                    </div>
                   </div>
                 </motion.div>
               )}

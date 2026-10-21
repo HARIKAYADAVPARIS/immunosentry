@@ -34,6 +34,7 @@ import {
 import { 
   cascadeSimulation, 
   steroidIntervention, 
+  antiTnfIntervention,
   explainPatient, 
   generateCohort, 
   Patient,
@@ -61,15 +62,19 @@ const PATIENT_123: Patient = {
 
 export function InterventionEngine() {
   const [activeTab, setActiveTab] = useState<"patient" | "cohort" | "api">("patient");
+  const [interventionStrategy, setInterventionStrategy] = useState<"steroid" | "anti_tnf">("steroid");
   const [steroidDay, setSteroidDay] = useState(5);
   const [selectedDrug, setSelectedDrug] = useState(PATIENT_123.therapy);
   
   // Patient #123 Data
   const currentPatient = useMemo(() => ({ ...PATIENT_123, therapy: selectedDrug }), [selectedDrug]);
   const timeline = useMemo(() => cascadeSimulation(currentPatient), [currentPatient]);
-  const { newRisk, reduction, newTimeline } = useMemo(() => 
-    steroidIntervention(timeline, steroidDay), 
-  [timeline, steroidDay]);
+  const { newRisk, reduction, newTimeline } = useMemo(() => {
+    if (interventionStrategy === "anti_tnf") {
+      return antiTnfIntervention(timeline);
+    }
+    return steroidIntervention(timeline, steroidDay);
+  }, [timeline, interventionStrategy, steroidDay]);
   const explanation = useMemo(() => explainPatient(timeline, PATIENT_123), [timeline]);
   
   // Cohort Data
@@ -98,19 +103,21 @@ MECHANISTIC ATTRIBUTION:
 • Macrophage IL-6: +${explanation.Macrophage_IL6}%
 • Cytokine Storm: +${explanation.Cytokine_storm}%
 
-TIMING SIMULATION ANALYSIS:
----------------------------
-Proposed Steroid Initiation: Day ${steroidDay}
+TIMING & PROTOCOL SIMULATION ANALYSIS:
+---------------------------------------
+Simulated Protocol: ${interventionStrategy === "anti_tnf" ? "Prophylactic Anti-TNF Blockade (TICIMEL Trial Benchmark NCT03293784)" : `Steroid Rescue Pulse (Day ${steroidDay})`}
 Projected Risk Reduction: ${reduction}%
 New Risk Score: ${(newRisk * 100).toFixed(0)}%
 
 RESEARCH INTERPRETATION:
 ------------------------
-Early steroid simulation on Day ${steroidDay} is projected to mitigate 
-the cytokine cascade and reduce pneumonitis risk by ${reduction}%.
+${interventionStrategy === "anti_tnf" 
+  ? `Prophylactic TNF-alpha blockade simulation uncouples toxicity from efficacy, dampening mucosal cascade while preserving CD8+ T-cell killing (zero steroid-induced immunosuppression).`
+  : `Early steroid simulation on Day ${steroidDay} is projected to mitigate the cytokine cascade and reduce pneumonitis risk by ${reduction}%.`}
 Monitor IL-6 levels closely between Day 3 and Day 7.
 
-Informed by clinical findings from ESMO TAT 2025.
+Informed by clinical findings from ESMO TAT 2025 and TICIMEL trial data (Perez-Ruiz et al., Nature).
+Research Use Only. All prescribing authority remains with the treating oncologist.
 `;
     const blob = new Blob([reportText], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
@@ -272,30 +279,91 @@ async def process_trial(file: UploadFile):
                           contentStyle={{ backgroundColor: '#fff', border: '1px solid #f3f4f6', borderRadius: '12px', boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1)' }}
                         />
                         <Area type="monotone" dataKey="IL6" stroke="#4f46e5" strokeWidth={2} fillOpacity={1} fill="url(#colorIL6)" name="IL-6 (Baseline)" />
-                        <Area type="monotone" dataKey="IL6_Intervention" stroke="#10b981" strokeWidth={2} fillOpacity={1} fill="url(#colorRisk)" name="IL-6 (Steroids)" />
+                        <Area type="monotone" dataKey="IL6_Intervention" stroke="#10b981" strokeWidth={2} fillOpacity={1} fill="url(#colorRisk)" name={interventionStrategy === "anti_tnf" ? "IL-6 (Anti-TNF Prophylaxis)" : "IL-6 (Steroids)"} />
                         <Line type="monotone" dataKey="Risk" stroke="#ef4444" strokeWidth={2} dot={false} name="Risk % (Baseline)" />
-                        <Line type="monotone" dataKey="Risk_Intervention" stroke="#059669" strokeWidth={2} dot={false} name="Risk % (Steroids)" />
+                        <Line type="monotone" dataKey="Risk_Intervention" stroke="#059669" strokeWidth={2} dot={false} name={interventionStrategy === "anti_tnf" ? "Risk % (Anti-TNF Decoupled)" : "Risk % (Steroids)"} />
                       </AreaChart>
                     </ResponsiveContainer>
                   </div>
 
-                  <div className="mt-8 p-6 bg-indigo-50 rounded-2xl border border-indigo-100">
-                    <div className="flex items-center justify-between mb-4">
-                      <h5 className="text-xs font-bold text-indigo-900 uppercase">Steroid Timing Simulation</h5>
-                      <span className="text-xs font-bold text-indigo-600">Day {steroidDay}</span>
+                  {/* Intervention Protocol Switcher */}
+                  <div className="mt-8 p-6 bg-slate-50 rounded-2xl border border-slate-200">
+                    <div className="flex items-center justify-between mb-3">
+                      <h5 className="text-xs font-bold text-gray-900 uppercase tracking-wider flex items-center gap-2">
+                        <ShieldCheck className="w-4 h-4 text-indigo-600" />
+                        In Silico Intervention Protocol
+                      </h5>
+                      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 uppercase">
+                        {interventionStrategy === "anti_tnf" ? "TICIMEL Trial Benchmark" : "Standard Rescue"}
+                      </span>
                     </div>
-                    <input 
-                      type="range" 
-                      min="1" 
-                      max="14" 
-                      value={steroidDay} 
-                      onChange={(e) => setSteroidDay(parseInt(e.target.value))}
-                      className="w-full h-2 bg-indigo-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
-                    />
-                    <div className="flex justify-between mt-2 text-[10px] font-bold text-indigo-400">
-                      <span>DAY 1 (Prophylactic)</span>
-                      <span>DAY 14 (Late)</span>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4">
+                      <button
+                        onClick={() => setInterventionStrategy("steroid")}
+                        className={cn(
+                          "px-4 py-2.5 rounded-xl text-xs font-semibold text-left transition-all border",
+                          interventionStrategy === "steroid"
+                            ? "bg-white border-indigo-600 text-indigo-900 shadow-sm ring-1 ring-indigo-600"
+                            : "bg-gray-100/70 border-transparent text-gray-600 hover:bg-gray-100"
+                        )}
+                      >
+                        <div className="font-bold">Corticosteroid Pulse</div>
+                        <div className="text-[10px] text-gray-500">Post-onset rescue (Day 1–14 timing)</div>
+                      </button>
+
+                      <button
+                        onClick={() => setInterventionStrategy("anti_tnf")}
+                        className={cn(
+                          "px-4 py-2.5 rounded-xl text-xs font-semibold text-left transition-all border",
+                          interventionStrategy === "anti_tnf"
+                            ? "bg-white border-emerald-600 text-emerald-900 shadow-sm ring-1 ring-emerald-600"
+                            : "bg-gray-100/70 border-transparent text-gray-600 hover:bg-gray-100"
+                        )}
+                      >
+                        <div className="font-bold flex items-center justify-between">
+                          <span>Prophylactic Anti-TNF</span>
+                          <span className="text-[9px] font-mono text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded font-bold">TICIMEL</span>
+                        </div>
+                        <div className="text-[10px] text-gray-500">Uncouples toxicity from efficacy</div>
+                      </button>
                     </div>
+
+                    {interventionStrategy === "steroid" ? (
+                      <div className="p-4 bg-white rounded-xl border border-gray-200 space-y-2">
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-semibold text-gray-700">Steroid Initiation Timing</span>
+                          <span className="text-xs font-mono font-bold text-indigo-600">Day {steroidDay}</span>
+                        </div>
+                        <input 
+                          type="range" 
+                          min="1" 
+                          max="14" 
+                          value={steroidDay} 
+                          onChange={(e) => setSteroidDay(parseInt(e.target.value))}
+                          className="w-full h-2 bg-indigo-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                        />
+                        <div className="flex justify-between text-[10px] font-medium text-gray-400">
+                          <span>Day 1 (Early Pulse)</span>
+                          <span>Day 14 (Late Rescue)</span>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="p-4 bg-emerald-50/70 rounded-xl border border-emerald-200 text-emerald-950 space-y-2">
+                        <div className="flex items-center justify-between flex-wrap gap-2">
+                          <span className="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                            Concurrent Day 1 TNF-α Blockade (Certolizumab / Infliximab)
+                          </span>
+                          <span className="text-[10px] font-mono font-bold bg-emerald-200/80 text-emerald-900 px-2 py-0.5 rounded">
+                            NCT03293784
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-emerald-800 leading-relaxed">
+                          Anchored on the <strong>TICIMEL Phase Ib trial</strong> (Perez-Ruiz et al., <em>Nature</em> 2019 / Badreddine et al.): Upfront TNF-α blockade uncouples mucosal toxicity from efficacy. Halts gut enterocolitis & pneumonitis while preventing activation-induced T-cell apoptosis (AICD) — preserving CD8+ tumor-infiltrating lymphocyte (TIL) killing capacity.
+                        </p>
+                      </div>
+                    )}
                   </div>
                 </div>
 
@@ -368,8 +436,18 @@ async def process_trial(file: UploadFile):
 
                       <div className="p-4 bg-white/5 rounded-2xl border border-white/10">
                         <div className="text-xs font-bold text-emerald-400 uppercase mb-2">Simulation Impact</div>
-                        <div className="text-lg font-bold">Steroid Day {steroidDay} → {reduction}% Risk Reduction</div>
-                        <p className="text-[10px] text-gray-500 mt-2 italic">*Informed by clinical findings from ESMO TAT 2025</p>
+                        {interventionStrategy === "anti_tnf" ? (
+                          <>
+                            <div className="text-lg font-bold">Prophylactic Anti-TNF → {reduction}% Risk Reduction</div>
+                            <div className="text-[11px] text-emerald-300 mt-1 font-medium">TICIMEL Protocol: CD8+ T-cell cytotoxicity preserved (Zero steroid immunosuppression)</div>
+                            <p className="text-[10px] text-gray-400 mt-2 italic">*Phase Ib trial benchmark (NCT03293784; Perez-Ruiz et al., Nature). In silico simulation; not prescriptive guidance.</p>
+                          </>
+                        ) : (
+                          <>
+                            <div className="text-lg font-bold">Steroid Day {steroidDay} → {reduction}% Risk Reduction</div>
+                            <p className="text-[10px] text-gray-400 mt-2 italic">*Informed by clinical findings from ESMO TAT 2025</p>
+                          </>
+                        )}
                       </div>
 
                       <div className="grid grid-cols-1 gap-3">
@@ -416,6 +494,9 @@ async def process_trial(file: UploadFile):
                       <Scale className="w-4 h-4" /> Technical Guardrails
                     </div>
                     <div className="space-y-3">
+                      <div className="text-[10px] text-amber-700 leading-relaxed">
+                        <span className="font-bold">Prescriptive Boundary (SaMD Compliance):</span> Prophylactic anti-TNF simulations model Phase Ib trial benchmarks for research and cohort design. All therapeutic decisions remain the exclusive responsibility of the clinical oncology team.
+                      </div>
                       <div className="text-[10px] text-amber-700 leading-relaxed">
                         <span className="font-bold">Model Bias Adjustment:</span> Currently weighted for NSCLC/Melanoma cohorts. Predictive power for Hematologic malignancies is not yet validated.
                       </div>

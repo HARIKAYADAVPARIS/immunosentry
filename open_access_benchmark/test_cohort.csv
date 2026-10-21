@@ -1,0 +1,6 @@
+patient_id,regimen,hla_b27,hla_drb1_1101,lcp1_zscore,adpgk_zscore,il6_pg_ml,tnfa_pg_ml,f_prausnitzii_pct,fb_ratio,age,prior_autoimmune
+PT-SKCM-1001,nivo_ipi,1,1,2.4,0.2,14.2,8.5,1.8,3.2,64,0
+PT-SKCM-1002,anti_pd1,0,0,-0.8,0.1,3.4,4.1,12.4,1.4,52,0
+PT-SKCM-1003,nivo_ipi,0,1,1.8,1.6,11.5,14.0,5.1,2.8,71,0
+PT-SKCM-1004,anti_ctla4,1,0,0.4,-0.3,5.8,7.2,2.3,3.8,59,1
+PT-SKCM-1005,anti_pd1,0,0,0.1,0.0,4.2,5.0,9.6,1.8,47,0

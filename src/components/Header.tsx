@@ -1,18 +1,26 @@
-import { useState } from "react";
-import { ShieldCheck, Activity, Info, Briefcase, Database, BarChart3, Zap, Target, Globe, Menu, X, ArrowRight, Microscope } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { ShieldCheck, Activity, Info, Briefcase, Database, BarChart3, Zap, Target, Globe, Menu, X, ArrowRight, Microscope, FileText, Send, Code2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
+
+interface NavItem {
+  href: string;
+  label: string;
+  icon: ReactNode;
+  type: "anchor" | "link";
+  highlight?: boolean;
+}
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const navLinks = [
+  const navLinks: NavItem[] = [
     { href: "#overview", label: "Overview", icon: <Globe className="w-4 h-4" />, type: "anchor" },
     { href: "#sandbox", label: "Simulator Sandbox", icon: <Zap className="w-4 h-4" />, type: "anchor" },
-    { href: "#real-world-validation", label: "Real-World Benchmarking", icon: <BarChart3 className="w-4 h-4" />, type: "anchor" },
+    { href: "/open-access", label: "Open Access (RUO)", icon: <Code2 className="w-4 h-4" />, type: "link", highlight: true },
+    { href: "#real-world-validation", label: "Benchmarking", icon: <BarChart3 className="w-4 h-4" />, type: "anchor" },
     { href: "/knowledge", label: "Knowledge Base", icon: <Info className="w-4 h-4" />, type: "link" },
-    { href: "/methodology", label: "Scientific Methodology", icon: <Microscope className="w-4 h-4" />, type: "link" },
-    { href: "#business", label: "Business Model", icon: <Briefcase className="w-4 h-4" />, type: "anchor" },
+    { href: "/methodology", label: "Methodology", icon: <Microscope className="w-4 h-4" />, type: "link" },
   ];
 
   return (
@@ -24,15 +32,26 @@ export function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden xl:flex items-center gap-6">
+          <nav className="hidden xl:flex items-center gap-5">
             {navLinks.map((link) => (
               link.type === "anchor" ? (
                 <a key={link.href} href={link.href} className="text-sm font-medium text-gray-600 hover:text-indigo-600 transition-colors flex items-center gap-1">
                   {link.icon} {link.label}
                 </a>
               ) : (
-                <Link key={link.href} to={link.href} className="text-sm font-medium text-gray-600 hover:text-indigo-600 transition-colors flex items-center gap-1">
+                <Link 
+                  key={link.href} 
+                  to={link.href} 
+                  className={`text-sm font-medium transition-colors flex items-center gap-1 ${
+                    link.highlight 
+                      ? "text-emerald-700 font-bold bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200 hover:bg-emerald-100" 
+                      : "text-gray-600 hover:text-indigo-600"
+                  }`}
+                >
                   {link.icon} {link.label}
+                  {link.highlight && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse ml-0.5" />
+                  )}
                 </Link>
               )
             ))}
@@ -41,10 +60,10 @@ export function Header() {
               <Target className="w-4 h-4" /> Strategic Vision
             </Link>
             <a 
-              href="mailto:harikayadavlakshmi@gmail.com?subject=ImmunoSentry Pilot Inquiry"
-              className="ml-4 px-5 py-2.5 bg-indigo-600 text-white text-sm font-bold rounded-xl hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-100 flex items-center gap-2"
+              href="#sandbox"
+              className="ml-2 px-4 py-2 bg-indigo-600 text-white text-sm font-bold rounded-xl hover:bg-indigo-700 transition-all shadow-md shadow-indigo-100 flex items-center gap-2"
             >
-              Request Pilot <ArrowRight className="w-4 h-4" />
+              Run Simulator <Zap className="w-4 h-4" />
             </a>
           </nav>
 
@@ -98,10 +117,11 @@ export function Header() {
                   <Target className="w-4 h-4" /> Strategic Vision
                 </Link>
                 <a 
-                  href="mailto:harikayadavlakshmi@gmail.com?subject=ImmunoSentry Pilot Inquiry"
-                  className="flex items-center justify-center gap-2 w-full py-4 bg-indigo-600 text-white rounded-xl font-bold shadow-lg shadow-indigo-100"
+                  href="#sandbox"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="flex items-center justify-center gap-2 w-full py-3.5 bg-indigo-600 text-white rounded-xl font-bold shadow-lg shadow-indigo-100"
                 >
-                  Request Pilot <ArrowRight className="w-4 h-4" />
+                  Run Simulator <Zap className="w-4 h-4" />
                 </a>
               </div>
             </div>
