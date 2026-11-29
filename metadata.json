@@ -1,6 +1,6 @@
 {
   "name": "ImmunoSentry: irAE Predictive Tool",
-  "description": "An AI-powered dashboard for predicting and monitoring immune-related adverse events (irAEs) using genetic and microbial biomarkers based on recent clinical research.",
+  "description": "Early identification of patients at risk of severe immunotherapy toxicity, supporting clinical assessment and intervention. Secondary application in biopharma clinical trial optimization.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

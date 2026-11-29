@@ -26,7 +26,7 @@ interface CohortInfo {
   n: number;
   cancerTypes: string[];
   modalities: string[];
-  role: "Training" | "Validation" | "Independent Prospective";
+  role: "Training" | "Validation" | "Independent Prospective" | "Proposed Prospective Validation";
   timeline: string;
 }
 
@@ -50,13 +50,13 @@ const COHORTS: CohortInfo[] = [
     timeline: "2015 - 2023"
   },
   {
-    name: "GR Prospective Cohort v1.02",
-    source: "Gustave Roussy Cancer Campus (Paris)",
+    name: "Target Prospective Cohort (Protocol v1.02)",
+    source: "Proposed Academic Protocol (Paris-Saclay Network)",
     n: 884,
     cancerTypes: ["NSCLC", "Advanced Melanoma"],
     modalities: ["16S Microbiome Sequencing", "HLA Genetics", "Longitudinal Serum Cytokines", "ePRO"],
-    role: "Independent Prospective",
-    timeline: "2024 - Ongoing"
+    role: "Proposed Prospective Validation",
+    timeline: "Planned Study / Partnering Stage"
   }
 ];
 
@@ -264,7 +264,7 @@ export function ModelCard() {
                             ? "bg-indigo-100 text-indigo-800"
                             : cohort.role === "Validation"
                             ? "bg-emerald-100 text-emerald-800"
-                            : "bg-pink-100 text-pink-800"
+                            : "bg-amber-100 text-amber-800 border border-amber-200"
                         }`}>
                           {cohort.role}
                         </span>
@@ -309,7 +309,7 @@ export function ModelCard() {
               <div className="bg-amber-50 rounded-2xl p-5 border border-amber-100/70 text-xs text-amber-900 leading-relaxed flex items-start gap-3">
                 <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                 <div>
-                  <strong>Independent Trial Holdout:</strong> The model maintains strict validation independence over all clinical datasets. No patients in the Gustave Roussy prospective cohort have ever been exposed to the core underlying genetic and metabolic weight updates.
+                  <strong>Independent Validation Holdout:</strong> The model maintains strict validation independence over all clinical datasets. Planned prospective cohorts remain strictly sequestered, ensuring zero training data leakage into the core underlying genetic and metabolic weight updates.
                 </div>
               </div>
             </motion.div>

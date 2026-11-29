@@ -77,13 +77,13 @@ export function BusinessModel() {
               <ShieldCheck className="w-3 h-3" /> Informed by clinical findings from ESMO TAT 2025
             </div>
             <h2 className="text-sm font-bold text-indigo-600 uppercase tracking-widest mb-4 flex items-center gap-2 font-display">
-              <Briefcase className="w-4 h-4" /> Strategic Framework
+              <Briefcase className="w-4 h-4" /> Translational Applications
             </h2>
             <h3 className="text-4xl font-extrabold text-gray-900 tracking-tight sm:text-5xl font-display">
-              Pharma R&D <span className="text-indigo-600">Intelligence</span> at Scale.
+              Clinical Utility & <span className="text-indigo-600">Biopharma R&D</span> Translation.
             </h3>
             <p className="mt-6 text-xl text-gray-500 leading-relaxed">
-              ImmunoSentry serves pharma R&D teams as a precision-medicine layer for immunotherapy clinical trials — predicting critical toxicity events (irAEs) before they compromise clinical trial integrity.
+              While our core purpose is early patient risk identification to support clinical assessment and proactive intervention, ImmunoSentry translates directly into biopharma R&D — de-risking clinical trial cohorts and protecting pipeline assets from toxicity-related attrition.
             </p>
           </div>
           <div className="flex gap-4">

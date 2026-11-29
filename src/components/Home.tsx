@@ -34,14 +34,20 @@ export function Home() {
                     Open Access RUO Release · Apache 2.0
                   </div>
                   <h1 className="text-6xl font-black text-gray-900 tracking-tight sm:text-8xl mb-8 text-balance font-display leading-[1.1]">
-                    Predicting <span className="text-indigo-600">Toxicity</span> <br className="hidden sm:block" /> (irAEs) & Survival.
+                    Predicting <span className="text-indigo-600">Toxicity</span> <br className="hidden sm:block" /> (irAEs) & Interventions.
                   </h1>
-                  <p className="text-xl text-gray-500 leading-relaxed mb-6 text-balance max-w-2xl">
-                    ImmunoSentry identifies patients at high risk of <strong>Immune-related Adverse Events</strong> before they enter Phase III trials. We enable Pharma R&D teams to rescue failing pipelines and optimize clinical protocols through AI-driven biological simulation.
+                  <p className="text-xl text-gray-700 leading-relaxed mb-6 text-balance max-w-2xl font-medium">
+                    Early identification of patients at risk of severe immunotherapy toxicity, supporting clinical assessment and proactive intervention.
                   </p>
-                  <p className="text-lg text-indigo-600 font-medium mb-12 max-w-2xl border-l-2 border-indigo-100 pl-6 py-2">
-                    The only platform combining HLA genetics, microbiome signatures, and mechanistic engine modeling to modernize oncology trial safety — built for the future of IO.
+                  <p className="text-base text-gray-500 mb-6 max-w-2xl leading-relaxed">
+                    By synthesizing host immunogenetics (HLA), gut metagenomics (<span className="italic">F. prausnitzii</span>), and cytokine release dynamics into explainable risk cascades, ImmunoSentry empowers clinical oncologists to protect vital organs without compromising anti-tumor efficacy.
                   </p>
+                  <div className="mb-10 p-4 bg-indigo-50/70 rounded-2xl border border-indigo-100/80 max-w-2xl text-xs text-indigo-900 flex items-center gap-3">
+                    <ShieldCheck className="w-5 h-5 text-indigo-600 shrink-0" />
+                    <span>
+                      <strong>Clinical Assessment First:</strong> Developed as an explainable decision-support and risk-stratification engine for oncology teams. Also empowers biopharma R&D for protocol safety optimization and trial enrichment.
+                    </span>
+                  </div>
                   <div className="flex flex-wrap gap-4">
                     <motion.a 
                       whileHover={{ scale: 1.02 }}
@@ -158,13 +164,13 @@ export function Home() {
             <div className="mt-32 mb-20">
               <div className="text-center mb-16">
                 <h2 className="text-sm font-bold text-indigo-600 uppercase tracking-widest mb-4 flex items-center justify-center gap-2">
-                  <TrendingUp className="w-4 h-4" /> Trial Survival & Pipeline Optimization
+                  <ShieldCheck className="w-4 h-4" /> Clinical Safety & Therapeutic Retention
                 </h2>
                 <h3 className="text-4xl font-extrabold text-gray-900 tracking-tight sm:text-5xl font-display">
-                  Quantifying the <span className="text-red-500">Biological Toxicity</span> Gap.
+                  Preventing <span className="text-red-500">Severe Toxicity</span> Before Onset.
                 </h3>
                 <p className="mt-4 text-xl text-gray-500 max-w-2xl mx-auto leading-relaxed">
-                  Iatrogenic risk and patient dropout are the leading drivers of oncology trial failure. We translate biological complexity into <span className="text-indigo-600 font-bold">successful regulatory filings</span>.
+                  Severe immune-related adverse events (Grade ≥3 irAEs) cause life-threatening hospitalizations and forced treatment discontinuations. We provide clinicians with early predictive visibility and offer biopharma sponsors de-risked clinical trial protocols.
                 </p>
               </div>
 
@@ -178,10 +184,10 @@ export function Home() {
                   <div className="absolute top-0 right-0 p-4 opacity-5">
                     <AlertCircle className="w-24 h-24 text-red-600" />
                   </div>
-                  <div className="text-4xl font-black text-red-600 mb-2">$2.6B</div>
-                  <div className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Cost of Trial Failure</div>
+                  <div className="text-4xl font-black text-red-600 mb-2">54%</div>
+                  <div className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Severe Toxicity Rate</div>
                   <p className="text-sm text-gray-500 leading-relaxed">
-                    Average cost for a Phase III trial failure. Toxicity (irAEs) is the #1 driver of patient dropout.
+                    Baseline rate of Grade ≥3 irAEs in dual-checkpoint therapy (CheckMate-067). Uncontrolled toxicity forces emergency ICU stays and treatment stops.
                   </p>
                 </motion.div>
 
@@ -193,12 +199,12 @@ export function Home() {
                   className="p-8 bg-indigo-600 rounded-[2.5rem] shadow-xl text-white relative overflow-hidden group"
                 >
                   <div className="absolute top-0 right-0 p-4 opacity-10">
-                    <DollarSign className="w-24 h-24 text-white" />
+                    <Zap className="w-24 h-24 text-white" />
                   </div>
-                  <div className="text-4xl font-black mb-2">$100M+</div>
-                  <div className="text-xs font-bold text-indigo-200 uppercase tracking-widest mb-4">Annual Pipeline Savings</div>
+                  <div className="text-4xl font-black mb-2">Decoupled</div>
+                  <div className="text-xs font-bold text-indigo-200 uppercase tracking-widest mb-4">Toxicity vs Efficacy</div>
                   <p className="text-sm text-indigo-100 leading-relaxed">
-                    Potential savings per pipeline by identifying high-risk patients <strong>before</strong> randomization.
+                    Simulating targeted prophylactic interventions (e.g. anti-TNF) prevents severe gut/liver damage while keeping CD8+ T cells active against the tumor.
                   </p>
                 </motion.div>
 
@@ -212,10 +218,10 @@ export function Home() {
                   <div className="absolute top-0 right-0 p-4 opacity-5">
                     <ShieldCheck className="w-24 h-24 text-emerald-600" />
                   </div>
-                  <div className="text-4xl font-black text-emerald-600 mb-2">Accelerated</div>
-                  <div className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Regulatory Path</div>
+                  <div className="text-4xl font-black text-emerald-600 mb-2">R&D Translation</div>
+                  <div className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Biopharma Trials</div>
                   <p className="text-sm text-gray-500 leading-relaxed">
-                    Provide <strong>FDA/EMA</strong> with objective safety data to speed up approval and reduce regulatory roadblocks.
+                    Secondary application: de-risking Phase II/III oncology trials through cohort stratification, preventing multi-million dollar trial dropouts.
                   </p>
                 </motion.div>
               </div>
@@ -454,7 +460,7 @@ export function Home() {
                 <img src="/logo.svg" alt="ImmunoSentry Logo" className="h-10 w-auto" referrerPolicy="no-referrer" />
               </div>
               <p className="text-sm text-gray-500 leading-relaxed">
-                ImmunoSentry helps pharma R&D teams navigate the delicate balance of immunotherapy — identifying which patients can safely remain on therapy and which require immediate intervention.
+                ImmunoSentry enables early identification of patients at risk of severe immunotherapy toxicity, supporting clinical assessment and proactive intervention, while empowering biopharma R&D teams to optimize clinical trial safety.
               </p>
             </div>
             

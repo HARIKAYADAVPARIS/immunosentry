@@ -789,7 +789,7 @@ export function PerformanceMatrix() {
             <span>These metrics are fully benchmarked cross-cohort using independent patient registries (TCGA, MSK).</span>
           </div>
           <div className="text-indigo-600 font-bold flex items-center gap-1">
-            Data validated against Gustave-Roussy Prospective cohort v1.02 <ArrowRight className="w-3.5 h-3.5" />
+            Prospective validation protocol structured for planned academic cohorts <ArrowRight className="w-3.5 h-3.5" />
           </div>
         </div>
       </div>

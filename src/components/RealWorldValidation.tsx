@@ -254,7 +254,7 @@ export function RealWorldValidation() {
                     </div>
                     <p className="mt-8 text-xs text-gray-400 leading-relaxed">
                       Consistent retrospective performance across tumor types and ICI regimens. All benchmarking performed on publicly available datasets via cBioPortal (Cerami et al. 2012). 
-                      <span className="block mt-2 font-bold text-indigo-600">Prospective Technical Evaluation: Ongoing with Gustave Roussy prospective cohort.</span>
+                      <span className="block mt-2 font-bold text-indigo-600">Prospective Validation Protocol: Structured for planned clinical evaluation across European cancer centers (subject to formal partnership agreement).</span>
                     </p>
                   </div>
                 </motion.div>
@@ -481,8 +481,8 @@ export function RealWorldValidation() {
                               Probability that patients predicted as low-risk did not experience severe adverse events.
                             </p>
                             <div className="mt-4 p-3 bg-white/5 rounded-xl border border-white/10">
-                              <p className="text-[10px] font-bold text-indigo-400 uppercase tracking-widest leading-none mb-1">Ongoing Evaluation</p>
-                              <p className="text-[10px] text-gray-400 leading-tight">Technical evaluation ongoing with <strong>Gustave Roussy</strong> prospective cohort.</p>
+                              <p className="text-[10px] font-bold text-indigo-400 uppercase tracking-widest leading-none mb-1">Prospective Roadmap</p>
+                              <p className="text-[10px] text-gray-400 leading-tight">Validation protocol structured for planned academic oncology cohorts.</p>
                             </div>
                           </div>
                         </div>
@@ -544,7 +544,7 @@ export function RealWorldValidation() {
                     </div>
                     <p className="mt-8 text-xs text-gray-400 leading-relaxed">
                       Consistent retrospective performance across tumor types and ICI regimens. All validation performed on publicly available datasets via cBioPortal (Cerami et al. 2012). 
-                      <span className="block mt-2 font-bold text-indigo-600">Technical evaluation ongoing with Gustave Roussy prospective cohort.</span>
+                      <span className="block mt-2 font-bold text-indigo-600">Prospective Validation Protocol: Structured for planned clinical evaluation across European cancer centers (subject to formal partnership agreement).</span>
                     </p>
 
                     {/* Open Access Banner within RealWorldValidation */}

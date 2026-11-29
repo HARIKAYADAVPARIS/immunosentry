@@ -103,10 +103,10 @@ export function ScientificMethodology() {
                 <div className="mt-10 pt-10 border-t border-emerald-100/50">
                   <div className="flex items-center gap-3">
                     <div className="flex -space-x-2">
-                      <div className="w-8 h-8 rounded-full bg-emerald-600 flex items-center justify-center text-[10px] font-bold text-white border-2 border-emerald-50">GR</div>
+                      <div className="w-8 h-8 rounded-full bg-emerald-600 flex items-center justify-center text-[10px] font-bold text-white border-2 border-emerald-50">PV</div>
                     </div>
                     <p className="text-xs text-emerald-800 font-medium">
-                      Technical evaluation ongoing with <strong>Gustave Roussy</strong> prospective cohort.
+                      Prospective validation protocol structured for planned academic oncology cohorts (Paris-Saclay Network, subject to formal partnership agreement).
                     </p>
                   </div>
                 </div>
