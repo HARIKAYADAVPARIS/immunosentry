@@ -5,7 +5,7 @@ import { ValidationResult } from "./ValidationResult";
 import { RealWorldValidation } from "./RealWorldValidation";
 import { InterventionEngine } from "./InterventionEngine";
 import { motion } from "motion/react";
-import { ShieldCheck, ArrowRight, Activity, Microscope, Briefcase, Database, Globe, Zap, BarChart3, ChevronDown, Linkedin, Twitter, Github, Instagram, Target, AlertCircle, TrendingUp, DollarSign, Play, FileText, Code2, Download } from "lucide-react";
+import { ShieldCheck, ArrowRight, Activity, Microscope, Briefcase, Database, Globe, Zap, BarChart3, ChevronDown, Linkedin, Instagram, Target, AlertCircle, TrendingUp, DollarSign, Play, FileText, Code2, Download } from "lucide-react";
 import { Link } from "react-router-dom";
 
 export function Home() {
@@ -479,21 +479,24 @@ export function Home() {
                   <li><Link to="/strategy" className="text-sm text-gray-500 hover:text-indigo-600 transition-colors">Strategic Roadmap</Link></li>
                   <li><Link to="/knowledge" className="text-sm text-gray-500 hover:text-indigo-600 transition-colors">Knowledge Base</Link></li>
                   <li><Link to="/methodology" className="text-sm text-gray-500 hover:text-indigo-600 transition-colors">Scientific Methodology</Link></li>
-                  <li><Link to="/legal" className="text-sm text-gray-500 hover:text-indigo-600 transition-colors">Legal</Link></li>
+                  <li><a href="/whitepaper.html" target="_blank" rel="noopener noreferrer" className="text-sm text-gray-500 hover:text-indigo-600 transition-colors">Technical White Paper (PDF)</a></li>
+                  <li><Link to="/legal#regulatory-status" className="text-sm text-gray-500 hover:text-indigo-600 transition-colors">Legal &amp; Regulatory Status</Link></li>
                 </ul>
               </div>
               <div className="space-y-4">
                 <h4 className="text-xs font-bold text-gray-900 uppercase tracking-widest">Connect</h4>
                 <div className="flex items-center gap-4">
-                  <a href="https://www.linkedin.com/company/immunosentry" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-indigo-600 transition-colors">
+                  <a href="https://www.linkedin.com/company/immunosentry" target="_blank" rel="noopener noreferrer" aria-label="ImmunoSentry LinkedIn" className="text-gray-400 hover:text-indigo-600 transition-colors">
                     <Linkedin className="w-5 h-5" />
                   </a>
-                  <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-indigo-600 transition-colors">
-                    <Twitter className="w-5 h-5" />
-                  </a>
-                  <a href="https://instagram.com/immunosentry" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-indigo-600 transition-colors">
+                  <a href="https://instagram.com/immunosentry" target="_blank" rel="noopener noreferrer" aria-label="ImmunoSentry Instagram" className="text-gray-400 hover:text-indigo-600 transition-colors">
                     <Instagram className="w-5 h-5" />
                   </a>
+                </div>
+                <div className="pt-2">
+                  <Link to="/open-access" className="text-xs font-bold text-indigo-600 hover:text-indigo-700 transition-colors">
+                    Open-Access R Suite →
+                  </Link>
                 </div>
               </div>
             </div>
@@ -502,15 +505,16 @@ export function Home() {
           <div className="pt-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="flex flex-col gap-2">
               <p className="text-xs text-gray-400">
-                © 2026 ImmunoSentry · Specialized R&D Research Platform · Audit-Ready
+                © 2026 ImmunoSentry · Pre-Incorporation Research Initiative · Audit-Ready
               </p>
-              <div className="text-[10px] font-bold text-gray-300 uppercase tracking-widest leading-relaxed">
-                RESEARCH USE ONLY (RUO). ImmunoSentry is a predictive biological simulation tool intended for retrospective analysis and prospective clinical trial design optimization. It is not currently a licensed medical device and should not be used as the sole basis for direct patient diagnostic or therapeutic decisions. All insights are probability-based and mapped from documented clinical research cohorts.
+              <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest leading-relaxed">
+                RESEARCH USE ONLY (RUO). ImmunoSentry is a predictive biological simulation tool intended for retrospective analysis and prospective clinical trial design optimization. It is not CE-marked, FDA-cleared, or a licensed medical device, and should not be used as the sole basis for patient diagnostic or therapeutic decisions. All insights are probability-based and mapped from documented clinical research cohorts.
               </div>
             </div>
-            <div className="flex gap-6">
-              <Link to="/legal" className="text-xs text-gray-400 hover:text-indigo-600 transition-colors">Privacy</Link>
-              <Link to="/legal" className="text-xs text-gray-400 hover:text-indigo-600 transition-colors">Terms</Link>
+            <div className="flex gap-6 shrink-0">
+              <Link to="/legal#regulatory-status" className="text-xs text-gray-400 hover:text-indigo-600 transition-colors">Regulatory</Link>
+              <Link to="/legal#privacy" className="text-xs text-gray-400 hover:text-indigo-600 transition-colors">Privacy</Link>
+              <Link to="/legal#terms" className="text-xs text-gray-400 hover:text-indigo-600 transition-colors">Terms</Link>
             </div>
           </div>
         </div>

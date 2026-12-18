@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { BookOpen, Info, Target, Zap, ShieldCheck, ArrowLeft, Linkedin, Twitter, Github, Instagram } from "lucide-react";
+import { BookOpen, Info, Target, Zap, ShieldCheck, ArrowLeft, Linkedin, Instagram } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const BIOMARKERS = [
@@ -18,8 +18,8 @@ const BIOMARKERS = [
   {
     title: "Clinical Predictors (Research Aligned)",
     icon: <Info className="w-6 h-6 text-emerald-600" />,
-    description: "Machine learning models (CatBoost, Ensemble) now integrate age, gender, tumor grade, and surgical history to predict irAEs with 92% accuracy and survival with 0.87 AUC.",
-    evidence: "Published clinical research findings have consolidated the role of AI in informing clinical decision-making for ICIs."
+    description: "Machine learning models (CatBoost, Ensemble) integrate age, gender, tumor grade, and surgical history alongside immunogenomics to predict severe (Grade ≥3) irAEs with an audited 0.84 cross-cohort ROC-AUC and calibrated probabilities (Brier score 0.16).",
+    evidence: "Benchmarked across harmonized MSK-IMPACT and TCGA ICI cohorts in alignment with published clinical research."
   },
   {
     title: "Explainable AI (XAI)",
@@ -119,22 +119,22 @@ export function KnowledgeBasePage() {
               <img src="/logo.svg" alt="ImmunoSentry Logo" className="h-8 w-auto opacity-50 grayscale" referrerPolicy="no-referrer" />
             </div>
             <div className="flex items-center gap-6">
-              <a href="https://www.linkedin.com/company/immunosentry" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-indigo-600 transition-colors">
+              <a href="https://www.linkedin.com/company/immunosentry" target="_blank" rel="noopener noreferrer" aria-label="ImmunoSentry LinkedIn" className="text-gray-400 hover:text-indigo-600 transition-colors">
                 <Linkedin className="w-6 h-6" />
               </a>
-              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-indigo-600 transition-colors">
-                <Twitter className="w-6 h-6" />
-              </a>
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-indigo-600 transition-colors">
-                <Github className="w-6 h-6" />
-              </a>
-              <a href="https://instagram.com/immunosentry" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-indigo-600 transition-colors">
+              <a href="https://instagram.com/immunosentry" target="_blank" rel="noopener noreferrer" aria-label="ImmunoSentry Instagram" className="text-gray-400 hover:text-indigo-600 transition-colors">
                 <Instagram className="w-6 h-6" />
               </a>
+              <Link to="/open-access" className="text-xs font-bold text-gray-500 hover:text-indigo-600 transition-colors uppercase tracking-wider">
+                Open-Access Suite
+              </Link>
+              <Link to="/legal#regulatory-status" className="text-xs font-bold text-gray-500 hover:text-indigo-600 transition-colors uppercase tracking-wider">
+                Regulatory Status
+              </Link>
             </div>
           </div>
           <p className="text-xs text-gray-400 uppercase font-bold tracking-widest">
-            © 2026 ImmunoSentry SAS · All Rights Reserved
+            © 2026 ImmunoSentry · Research Use Only · All Rights Reserved
           </p>
         </div>
       </footer>

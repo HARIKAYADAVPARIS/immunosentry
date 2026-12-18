@@ -2,9 +2,10 @@
 
 **Document ID:** IS-REG-2026-004  
 **Version:** 1.0  
-**Date:** July 10, 2026  
+**Date:** December 18, 2026  
 **Authors:** Harika Yadav (Oncology Pharmacology), ImmunoSentry Regulatory Affairs Advisory  
-**Target Audience:** Regulatory Affairs Officers, Corporate Legal Counsel, Product Managers, Compliance Auditors, Strategic Pharma Partners (Servier, Roche, Novartis)
+**Target Audience:** Regulatory Affairs Officers, Corporate Legal Counsel, Product Managers, Compliance Auditors, Target Biopharma Partners (Servier, Roche, Novartis, Sanofi)
+**Current Regulatory Status:** Research Use Only (RUO) — Not CE-marked or FDA-cleared.
 
 ---
 
@@ -92,17 +93,17 @@ Our software development, risk evaluation, and clinical validation operations co
 ## 5. Timeline to Certification & Market Entry
 
 ```
-[ Q3 2026: ISO 13485 QMS Implementation ] ──► [ Q4 2026: Retrospective Validation (Servier Pilot) ]
-                                                                      │
-                                                                      ▼
-[ Q2 2027: FDA Pre-Sub & CE Mark Submission ] ◄── [ Q1 2027: Prospective Observational Study Start ]
+[ H1 2027: ISO 13485 QMS Gap Analysis & Design ] ──► [ H2 2027: Retrospective Biopharma Validation Pilot ]
+                                                                          │
+                                                                          ▼
+[ H1 2028: FDA Pre-Sub & MDR Class IIa File ] ◄── [ Q1 2028: Prospective Observational Study Start ]
          │
          ▼
-[ Q4 2027: CE Certification & US Market Entry ]
+[ H2 2028+: CE Mark (MDR / EU AI Act) & FDA Clearance ]
 ```
 
-* **Q3 2026:** Finalize ISO 13485 Quality Management System implementation and gap analysis.
-* **Q4 2026:** Complete retrospective cohort validation in collaboration with pharmaceutical sponsors.
-* **Q1 2027:** Launch prospective multi-center observational clinical utility trial across European clinics.
-* **Q2 2027:** Formally submit CE Mark Technical File to Notified Body under MDR (Class IIa) and submit US FDA De Novo application.
-* **Q4 2027:** Secure CE Certificate, EU AI Act compliance verification, and FDA De Novo clearance.
+* **H1 2027:** Establish ISO 13485 Quality Management System foundations, IEC 62304 software lifecycle documentation, and RUO research governance.
+* **H2 2027:** Complete retrospective cohort validation pilots in collaboration with academic biobanks and pharmaceutical R&D sponsors.
+* **Q1 2028:** Launch prospective multi-center observational clinical utility study across European oncology centers with diverse ancestry representation.
+* **H1 2028:** File US FDA Pre-Submission (Pre-Sub) alignment package and compile CE Mark Technical File under EU MDR (Class IIa) and EU AI Act (Annex III).
+* **H2 2028+:** Target Notified Body conformity assessment (CE Certificate) and FDA De Novo / 510(k) submission milestone.

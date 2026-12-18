@@ -43,9 +43,25 @@ export function ScientificMethodology() {
               <h1 className="text-5xl font-black text-gray-900 tracking-tighter mb-8 leading-[1.1]">
                 Predictive Biological <br /> <span className="text-indigo-600">Mechanisms</span> for Immunotherapy Safety.
               </h1>
-              <p className="text-xl text-gray-500 leading-relaxed max-w-3xl">
+              <p className="text-xl text-gray-500 leading-relaxed max-w-3xl mb-8">
                 This document outlines the scientific architecture of the ImmunoSentry engine—an ensemble model designed to quantify iatrogenic risk in Immune Checkpoint Inhibitor (ICI) clinical trials.
               </p>
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href="/whitepaper.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-3 bg-indigo-600 text-white text-xs font-bold rounded-xl hover:bg-indigo-700 transition-all shadow-sm"
+                >
+                  <FileText className="w-4 h-4" /> Open Printable White Paper (PDF)
+                </a>
+                <Link
+                  to="/legal#regulatory-status"
+                  className="inline-flex items-center gap-2 px-5 py-3 bg-white text-gray-700 border border-gray-200 text-xs font-bold rounded-xl hover:bg-gray-50 transition-all"
+                >
+                  <Scale className="w-4 h-4 text-indigo-600" /> Regulatory &amp; RUO Disclosure
+                </Link>
+              </div>
             </motion.div>
           </div>
         </section>
@@ -147,8 +163,11 @@ export function ScientificMethodology() {
                     </div>
                     <div className="space-y-3">
                       <p>• <span className="font-bold">Temporal Lag:</span> Stochastic biological variance (e.g., a sudden diet change or viral infection) can deviate a patient from the deterministic simulator trend.</p>
-                      <p>• <span className="font-bold">Iatrogenic Range:</span> Our methodology does not account for secondary medications (NSAIDs, antibiotics) which are known confounders of microbiome-driven ICI response.</p>
+                      <p>• <span className="font-bold">Iatrogenic Range:</span> Our methodology enforces strict exclusion guardrails for secondary medications (high-dose baseline corticosteroids, recent antibiotics within 30 days) that confound microbiome-driven ICI response.</p>
                     </div>
+                  </div>
+                  <div className="mt-6 pt-5 border-t border-amber-200/70 text-xs text-amber-900 leading-relaxed">
+                    <strong>Active Bias Mitigation &amp; Calibration Controls:</strong> ImmunoSentry pairs stratified 80/20 cross-cohort holdouts and Brier probability calibration (0.16) with explicit out-of-distribution genotype warnings and directional SHAP Evidence Traces (see the <em>Bias Mitigation &amp; Interpretability</em> tab in the Technical Model Card below).
                   </div>
                 </div>
               </div>
@@ -361,14 +380,22 @@ export function ScientificMethodology() {
                 </p>
                 <div className="flex flex-wrap justify-center gap-4">
                   <a 
-                    href="mailto:scientific-audit@immunosentry.com" 
+                    href="/whitepaper.html" 
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="px-8 py-4 bg-indigo-600 text-white rounded-xl font-bold hover:bg-indigo-700 transition-all flex items-center gap-2 shadow-lg shadow-indigo-200"
                   >
-                    Request Technical Methodology <ArrowRight className="w-5 h-5" />
+                    Download Printable White Paper <ArrowRight className="w-5 h-5" />
+                  </a>
+                  <a 
+                    href="mailto:contact@immunosentry.com?subject=Technical%20Methodology%20Audit%20Request" 
+                    className="px-8 py-4 bg-white text-indigo-600 border border-indigo-200 rounded-xl font-bold hover:bg-indigo-50 transition-all"
+                  >
+                    Request Technical Audit
                   </a>
                   <Link 
                     to="/" 
-                    className="px-8 py-4 bg-white text-indigo-600 border border-indigo-200 rounded-xl font-bold hover:bg-indigo-50 transition-all"
+                    className="px-8 py-4 bg-white text-gray-700 border border-gray-200 rounded-xl font-bold hover:bg-gray-50 transition-all"
                   >
                     Return to Platform
                   </Link>
@@ -382,7 +409,7 @@ export function ScientificMethodology() {
       <footer className="bg-white border-t border-gray-100 py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-xs text-gray-400 uppercase font-bold tracking-widest">
-            © 2026 ImmunoSentry SAS · Research Use Only · Scientific White Paper
+            © 2026 ImmunoSentry · Research Use Only · Pre-Incorporation Initiative · Scientific White Paper
           </p>
         </div>
       </footer>

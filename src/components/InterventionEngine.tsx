@@ -638,8 +638,8 @@ async def process_trial(file: UploadFile):
                   <h5 className="text-sm font-bold mb-4">Research Summary</h5>
                   <div className="space-y-4 text-xs text-gray-400 leading-relaxed">
                     <p>
-                      <span className="text-white font-bold">RESEARCH INTERPRETATION:</span><br />
-                      Patient #123 → Steroid Day 5 → 92% pneumonitis prevention
+                      <span className="text-white font-bold">SIMULATED COUNTERFACTUAL EXAMPLE:</span><br />
+                      Illustrative Profile → Day 5 Intervention Window → Simulated Flare Mitigation
                     </p>
                     <p>
                       <span className="text-white font-bold">COHORT IMPACT:</span><br />

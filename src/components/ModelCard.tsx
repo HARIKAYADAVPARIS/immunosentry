@@ -15,10 +15,12 @@ import {
   CheckCircle2,
   Info,
   ChevronRight,
-  ShieldAlert
+  ShieldAlert,
+  Scale,
+  SlidersHorizontal
 } from "lucide-react";
 
-type ActiveTab = "cohorts" | "exclusions" | "endpoints" | "features";
+type ActiveTab = "cohorts" | "exclusions" | "endpoints" | "features" | "bias";
 
 interface CohortInfo {
   name: string;
@@ -212,7 +214,8 @@ export function ModelCard() {
           { id: "cohorts", label: "Training & Validation Cohorts", icon: Database },
           { id: "exclusions", label: "Model Exclusions", icon: XOctagon },
           { id: "endpoints", label: "Endpoint Definitions (CTCAE)", icon: CheckCircle2 },
-          { id: "features", label: "Predictive Feature Library", icon: Layers }
+          { id: "features", label: "Predictive Feature Library", icon: Layers },
+          { id: "bias", label: "Bias Mitigation & Interpretability", icon: Scale }
         ].map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -491,6 +494,67 @@ export function ModelCard() {
                     )}
                   </tbody>
                 </table>
+              </div>
+            </motion.div>
+          )}
+
+          {activeTab === "bias" && (
+            <motion.div
+              key="bias"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2 }}
+              className="space-y-8"
+            >
+              <div>
+                <h4 className="text-lg font-bold text-gray-950 flex items-center gap-2">
+                  <Scale className="w-5 h-5 text-indigo-600" /> Subgroup Bias Mitigation &amp; Model Interpretability Controls
+                </h4>
+                <p className="text-sm text-gray-500 mt-1 max-w-3xl leading-relaxed">
+                  Aligned with TRIPOD+AI reporting and EU AI Act Article 10 data-governance principles, ImmunoSentry pairs strict subgroup auditing with deterministic feature attribution to prevent silent demographic drift.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="p-6 bg-gray-50 rounded-2xl border border-gray-200 space-y-2">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-indigo-600">1. Ancestry &amp; HLA Stratification</div>
+                  <h5 className="text-sm font-bold text-gray-950">Population-Aware Allele Audits</h5>
+                  <p className="text-xs text-gray-600 leading-relaxed">
+                    Because MSK-IMPACT and TCGA cohorts skew European/Caucasian, predictions for underrepresented haplotypes (e.g., East Asian-enriched HLA-A*24:02 or African germline profiles) are explicitly flagged as under active multi-ancestry calibration rather than extrapolated silently.
+                  </p>
+                </div>
+
+                <div className="p-6 bg-gray-50 rounded-2xl border border-gray-200 space-y-2">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-indigo-600">2. Probability Calibration &amp; Holdouts</div>
+                  <h5 className="text-sm font-bold text-gray-950">Stratified Splits &amp; Brier Monitoring</h5>
+                  <p className="text-xs text-gray-600 leading-relaxed">
+                    Ensemble weights are evaluated on stratified 80/20 holdouts and external datasets (TCGA-SKCM AUC 0.84, MSK NSCLC AUC 0.81, Nivolumab Melanoma AUC 0.79) with Brier score tracking (0.16) to ensure predicted probabilities match observed event frequencies.
+                  </p>
+                </div>
+
+                <div className="p-6 bg-gray-50 rounded-2xl border border-gray-200 space-y-2">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-indigo-600">3. Confounder Envelope Guardrails</div>
+                  <h5 className="text-sm font-bold text-gray-950">Explicit Out-of-Distribution Exclusions</h5>
+                  <p className="text-xs text-gray-600 leading-relaxed">
+                    Patients receiving recent broad-spectrum antibiotics (&lt;30 days), baseline systemic steroids (&gt;10mg prednisone eq.), or presenting active autoimmune flares are gated outside the standard envelope to prevent false-negative microbiome scores.
+                  </p>
+                </div>
+
+                <div className="p-6 bg-gray-50 rounded-2xl border border-gray-200 space-y-2">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-indigo-600">4. Directional SHAP Evidence Trace</div>
+                  <h5 className="text-sm font-bold text-gray-950">Human-in-the-Loop Override Design</h5>
+                  <p className="text-xs text-gray-600 leading-relaxed">
+                    Every score outputs signed per-feature SHAP weights linked to peer-reviewed PMIDs and CTCAE v5.0 toxicity definitions, supporting Article 14 clinician auditability and override without opaque black-box scoring.
+                  </p>
+                </div>
+              </div>
+
+              <div className="bg-indigo-50 rounded-2xl p-5 border border-indigo-100 text-xs text-indigo-900 leading-relaxed flex items-start gap-3">
+                <SlidersHorizontal className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
+                <div>
+                  <strong>Planned Multi-Ancestry Expansion:</strong> Prospective observational study protocols prioritize balanced enrollment across diverse European, Asian, and North African patient cohorts alongside subgroup AUC/calibration parity reporting before any clinical deployment.
+                </div>
               </div>
             </motion.div>
           )}

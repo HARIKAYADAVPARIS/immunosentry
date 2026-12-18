@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ImmunoSentry — Technical &amp; Regulatory White Paper (v1.4)</title>
+  <meta name="description" content="Technical white paper on ImmunoSentry's explainable multi-omic stratification of severe immune-related adverse events (irAEs), subgroup bias mitigation, and EU MDR / EU AI Act / FDA regulatory pathway.">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+    :root {
+      --primary: #4f46e5;
+      --emerald: #059669;
+      --amber: #b45309;
+      --dark: #0f172a;
+      --gray-900: #111827;
+      --gray-700: #374151;
+      --gray-500: #6b7280;
+      --gray-200: #e5e7eb;
+      --gray-100: #f3f4f6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--gray-900);
+      background: #f1f5f9;
+      line-height: 1.55;
+      font-size: 10.5pt;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      max-width: 880px;
+      margin: 20px auto 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 24px;
+      background: #1e293b;
+      border-radius: 12px;
+      color: #ffffff;
+    }
+
+    .btn-print {
+      background: #10b981;
+      color: #ffffff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-print:hover { background: #059669; }
+
+    .page-container {
+      max-width: 880px;
+      margin: 24px auto 40px auto;
+      background: #ffffff;
+      padding: 44px 52px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.06);
+    }
+
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--gray-100);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+
+    .logo-area { display: flex; align-items: center; gap: 14px; }
+    .logo-img { height: 42px; width: auto; }
+    .title-group h1 { font-size: 20pt; font-weight: 800; color: var(--dark); letter-spacing: -0.02em; }
+    .title-group .tagline { font-size: 9pt; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; }
+
+    .meta-badge { text-align: right; }
+    .badge-pill {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 8pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .doc-status { font-size: 8pt; color: var(--gray-500); margin-top: 4px; font-family: 'JetBrains Mono', monospace; }
+
+    .ruo-banner {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 9pt;
+      color: #78350f;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      font-size: 11.5pt;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 22px;
+      margin-bottom: 10px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #e0e7ff;
+    }
+
+    p { font-size: 9.5pt; color: var(--gray-700); margin-bottom: 10px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 14px 0 18px 0;
+    }
+
+    .kpi-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .kpi-val { font-size: 16pt; font-weight: 800; color: var(--dark); font-family: 'JetBrains Mono', monospace; }
+    .kpi-lbl { font-size: 7.5pt; font-weight: 700; color: var(--gray-500); text-transform: uppercase; margin-top: 3px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 12px; }
+    .card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .card h3 { font-size: 9.5pt; font-weight: 800; color: var(--dark); margin-bottom: 6px; }
+
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 16px 0; font-size: 9pt; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--gray-200); }
+    th { background: #f8fafc; font-size: 8pt; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gray-500); font-weight: 800; }
+
+    ul { margin: 6px 0 12px 18px; font-size: 9.2pt; color: var(--gray-700); }
+    li { margin-bottom: 5px; }
+
+    .footer-bar {
+      margin-top: 26px;
+      padding-top: 14px;
+      border-top: 1px solid var(--gray-200);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8pt;
+      color: var(--gray-500);
+    }
+
+    @media print {
+      body { background: #ffffff; }
+      .toolbar { display: none !important; }
+      .page-container { margin: 0; padding: 0; box-shadow: none; border-radius: 0; max-width: 100%; }
+      @page { margin: 12mm 14mm; size: A4 portrait; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div><strong>ImmunoSentry Technical &amp; Regulatory White Paper</strong> · Version 1.4</div>
+    <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <div class="page-container">
+    <div class="header-bar">
+      <div class="logo-area">
+        <img src="/logo.svg" alt="ImmunoSentry Logo" class="logo-img">
+        <div class="title-group">
+          <h1>ImmunoSentry White Paper</h1>
+          <div class="tagline">Explainable Multi-Omic irAE Stratification &amp; Safety Governance</div>
+        </div>
+      </div>
+      <div class="meta-badge">
+        <div class="badge-pill">Research Use Only (RUO)</div>
+        <div class="doc-status">Doc ID: IS-WP-1.4 · Dec 2026</div>
+      </div>
+    </div>
+
+    <div class="ruo-banner">
+      <strong>Regulatory Disclosure:</strong> ImmunoSentry is an investigational Research Use Only (RUO) software framework. It is not CE-marked under EU MDR 2017/745 and is not FDA-cleared or FDA-approved. All risk estimates and cytokine simulations are intended exclusively for retrospective cohort analysis, clinical trial protocol optimization, and R&amp;D evaluation by qualified investigators.
+    </div>
+
+    <h2>1. Abstract &amp; Benchmarked Performance</h2>
+    <p>
+      Severe immune-related adverse events (CTCAE Grade &ge;3 irAEs) remain the primary safety cause of treatment discontinuation in Immune Checkpoint Inhibitor (ICI) monotherapy and dual-checkpoint combinations. ImmunoSentry integrates germline Human Leukocyte Antigen (HLA) immunogenetics, Day 0 gut microbiome resilience (<em>Faecalibacterium prausnitzii</em>), and in-silico IL-6/TNF-&alpha; cascade kinetics within a sequential three-tier gating pipeline.
+    </p>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-val" style="color: #4f46e5;">0.84</div>
+        <div class="kpi-lbl">Cross-Cohort ROC-AUC</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" style="color: #059669;">0.16</div>
+        <div class="kpi-lbl">Brier Calibration Score</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">78% / 89%</div>
+        <div class="kpi-lbl">Sens. / Spec. (TCGA-SKCM)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">&gt;80%</div>
+        <div class="kpi-lbl">Reflex Assay Cost Saved</div>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Retrospective Cohort</th>
+          <th>Sample Size (n)</th>
+          <th>ROC-AUC</th>
+          <th>Sensitivity</th>
+          <th>Specificity</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>TCGA-SKCM (Melanoma)</strong></td>
+          <td>1,662</td>
+          <td><strong>0.84</strong></td>
+          <td>78%</td>
+          <td>89%</td>
+        </tr>
+        <tr>
+          <td><strong>MSK NSCLC PD-1 2018</strong></td>
+          <td>240</td>
+          <td><strong>0.81</strong></td>
+          <td>74%</td>
+          <td>86%</td>
+        </tr>
+        <tr>
+          <td><strong>Nivolumab Melanoma 2017</strong></td>
+          <td>89</td>
+          <td><strong>0.79</strong></td>
+          <td>71%</td>
+          <td>88%</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. Sequential Three-Tier Architecture</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Tier 1 &amp; Tier 2: Germline + Day 0 Gut Resilience</h3>
+        <p>
+          <strong>Tier 1 (AUC 0.76):</strong> Re-uses baseline oncology NGS/germline sequences at zero marginal assay cost to screen HLA-B*27:05, HLA-DRB1*11:01, and autoimmune polygenic susceptibility (PRSAD).
+        </p>
+        <p style="margin-bottom:0;">
+          <strong>Tier 2 (AUC 0.81):</strong> Quantifies pre-dosing Day 0 <em>F. prausnitzii</em> relative abundance to assess mucosal short-chain fatty acid buffering capacity prior to Cycle 1.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Tier 3: Reflex Cytokine Cascade Simulation</h3>
+        <p>
+          <strong>Tier 3 (AUC 0.85 on flagged sub-cohort):</strong> Triggered strictly for borderline high-risk candidates. Deterministic differential equations emulate IL-6 and TNF-&alpha; surge velocities over the critical 90-day window.
+        </p>
+        <p style="margin-bottom:0;">
+          <strong>Efficacy Preservation:</strong> Simulates prophylactic anti-TNF / corticosteroid timing windows so investigators evaluate toxicity mitigation without blunting CD8+ anti-tumor activity.
+        </p>
+      </div>
+    </div>
+
+    <h2>3. Subgroup Bias Mitigation &amp; Explainability (TRIPOD+AI / EU AI Act)</h2>
+    <ul>
+      <li><strong>Ancestry &amp; Allele Representation Disclosure:</strong> Public TCGA and MSK-IMPACT training/benchmark cohorts skew European/Caucasian. Underrepresented haplotypes (e.g., East Asian-enriched HLA-A*24:02 or African germline profiles) are flagged as requiring local calibration prior to deployment.</li>
+      <li><strong>Confounder Exclusion Guardrails:</strong> Patients with active systemic autoimmunity, recent broad-spectrum antibiotics (&lt;30 days before sampling), baseline systemic steroids (&gt;10 mg prednisone equivalent), or concurrent non-ICI cellular therapies are gated outside the standard inference envelope.</li>
+      <li><strong>Probability Calibration &amp; Split Hygiene:</strong> Stratified 80/20 train/test splits and out-of-sample cross-cohort evaluations track Brier score (0.16) to guard against overconfident risk tails.</li>
+      <li><strong>Directional SHAP Evidence Trace:</strong> Every assessment exposes signed feature attributions mapped directly to peer-reviewed clinical PMIDs and CTCAE v5.0 toxicity definitions to enforce clinician human-in-the-loop oversight.</li>
+    </ul>
+
+    <h2>4. Regulatory Roadmap &amp; Zero-Data-Transfer Security</h2>
+    <p>
+      ImmunoSentry executes via stateless API calls or containerized on-premises/VPC nodes (zero raw patient data exfiltration, GDPR/HIPAA-aligned pseudonymization). Transition from Research Use Only (RUO) toward regulated clinical decision support follows:
+    </p>
+    <ul>
+      <li><strong>EU MDR 2017/745 (Rule 11, Class IIa SaMD Target):</strong> ISO 13485 QMS foundation, IEC 62304 software lifecycle documentation, and ISO 14971 clinical risk file (2027–2028+ roadmap).</li>
+      <li><strong>EU AI Act (Regulation 2024/1689, Annex III):</strong> Article 10 demographic bias governance, Article 12 audit trail logging, and Article 14 clinician override interfaces.</li>
+      <li><strong>US FDA (Product Code LLZ):</strong> Pre-Submission alignment and Predetermined Change Control Plan (PCCP) ahead of De Novo / 510(k) submission following prospective multi-center observational validation.</li>
+    </ul>
+
+    <div class="footer-bar">
+      <div><strong>ImmunoSentry</strong> (Pre-Incorporation Research Initiative · PSCC OncoEntrepreneur 2026–2027) · Paris, France</div>
+      <div><a href="https://immunosentry.com/methodology" style="color:#4f46e5; text-decoration:none; font-weight:700;">immunosentry.com/methodology</a> · <a href="mailto:contact@immunosentry.com" style="color:#4f46e5; text-decoration:none; font-weight:700;">contact@immunosentry.com</a></div>
+    </div>
+  </div>
+</body>
+</html>

@@ -16,8 +16,6 @@ import {
   Cpu,
   Microscope,
   Linkedin,
-  Twitter,
-  Github,
   Instagram,
   TrendingUp,
   BarChart,
@@ -51,7 +49,7 @@ export function StrategyRoadmap() {
           
           <div className="mt-8">
             <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase tracking-widest font-mono">
-              Summer Business Connect 2026
+              Biopharma Pilot Architecture · 2026–2027
             </span>
             <h2 className="text-5xl sm:text-7xl font-black mt-8 tracking-tight font-display text-white">
               ImmunoSentry
@@ -77,9 +75,9 @@ export function StrategyRoadmap() {
               </div>
             </div>
             <div className="flex flex-col justify-end">
-              <div className="text-xs font-bold text-indigo-300 uppercase tracking-widest font-mono">Co-Development Track</div>
-              <p className="text-sm text-gray-300 mt-2 font-medium">Spartners by Servier & BioLabs</p>
-              <p className="text-xs text-gray-500 mt-1">July 9, 2026 | Servier R&D Institute Paris-Saclay, France</p>
+              <div className="text-xs font-bold text-indigo-300 uppercase tracking-widest font-mono">Proposed Partnership Track</div>
+              <p className="text-sm text-gray-300 mt-2 font-medium">Retrospective Biopharma &amp; Academic Validation</p>
+              <p className="text-xs text-gray-500 mt-1">Paris-Saclay Oncology Ecosystem · Paris, France</p>
             </div>
           </div>
         </div>
@@ -178,18 +176,18 @@ export function StrategyRoadmap() {
               <div className="w-10 h-10 bg-emerald-500/20 rounded-xl flex items-center justify-center text-emerald-400 mb-4">
                 <Award className="w-5 h-5" />
               </div>
-              <h4 className="text-sm font-bold text-white">0.87 Survival AUC</h4>
+              <h4 className="text-sm font-bold text-white">0.84 Cross-Cohort AUC</h4>
               <p className="text-xs text-gray-400 mt-2 leading-relaxed">
-                Demonstrated high discriminative performance in forecasting overall patient survival rates over multi-year study intervals.
+                Audited ROC-AUC across harmonized TCGA-SKCM (0.84), MSK NSCLC (0.81), and Melanoma (0.79) checkpoint inhibitor cohorts.
               </p>
             </div>
             <div className="p-6 bg-white/5 border border-white/10 rounded-2xl">
               <div className="w-10 h-10 bg-amber-500/20 rounded-xl flex items-center justify-center text-amber-400 mb-4">
                 <ShieldCheck className="w-5 h-5" />
               </div>
-              <h4 className="text-sm font-bold text-white">92% Toxicity Accuracy</h4>
+              <h4 className="text-sm font-bold text-white">0.16 Brier Calibration</h4>
               <p className="text-xs text-gray-400 mt-2 leading-relaxed">
-                High precision in flagging patients destined to suffer Grade 3/4 severe irAEs prior to first dose administration.
+                Well-calibrated probability outputs paired with directional SHAP Evidence Traces flagging Grade 3/4 irAEs prior to onset.
               </p>
             </div>
           </div>
@@ -302,8 +300,8 @@ export function StrategyRoadmap() {
     {
       id: 6,
       title: "Co-Development Ask",
-      slideTitle: "Spartners Collaborative Proposal",
-      subtitle: "A highly practical co-development roadmap under the Servier & BioLabs umbrella.",
+      slideTitle: "Biopharma Collaborative Pilot Proposal",
+      subtitle: "A structured, zero-data-transfer validation roadmap for oncology R&D partners.",
       content: (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 h-full text-white">
           <div className="space-y-6 flex flex-col justify-between">
@@ -339,7 +337,7 @@ export function StrategyRoadmap() {
               </div>
               <div className="flex gap-3">
                 <span className="w-5 h-5 bg-emerald-500/20 rounded-full flex items-center justify-center text-emerald-400 shrink-0 font-bold">2</span>
-                <p className="leading-relaxed"><strong>Clinical R&D Feedback Loop</strong>: Regular sessions with Servier & BioLabs investigators to refine diagnostic weight metrics and user workflows.</p>
+                <p className="leading-relaxed"><strong>Clinical R&amp;D Feedback Loop</strong>: Structured working sessions with biopharma and academic investigators to refine diagnostic weights and clinical workflows.</p>
               </div>
               <div className="flex gap-3">
                 <span className="w-5 h-5 bg-emerald-500/20 rounded-full flex items-center justify-center text-emerald-400 shrink-0 font-bold">3</span>
@@ -379,7 +377,7 @@ export function StrategyRoadmap() {
           </div>
 
           <div className="border-t border-white/10 pt-6 mt-8 flex justify-between items-center text-xs text-gray-500">
-            <span>Spartners Summer R&D Showcase</span>
+            <span>ImmunoSentry R&amp;D Partner Briefing</span>
             <span>Paris-Saclay, France</span>
           </div>
         </div>
@@ -466,13 +464,13 @@ export function StrategyRoadmap() {
         <section className="mb-32">
           <div className="text-center mb-12">
             <h2 className="text-sm font-bold text-indigo-600 uppercase tracking-widest mb-4 flex items-center justify-center gap-2 font-display">
-              <FileText className="w-4 h-4" /> Spartners Summer Showcase Pitch Deck
+              <FileText className="w-4 h-4" /> Biopharma R&amp;D Pilot Pitch Deck
             </h2>
             <h3 className="text-4xl font-extrabold text-gray-900 tracking-tight sm:text-5xl font-display">
-              The <span className="text-indigo-600">Spartners Presentation</span>.
+              The <span className="text-indigo-600">Pilot Architecture</span>.
             </h3>
             <p className="mt-4 text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
-              Explore the clinical pitch deck curated for the Summer Business Connect at the Servier R&D Institute in Paris-Saclay on July 9, 2026.
+              Explore the clinical pitch deck outlining our zero-data-transfer retrospective safety validation and co-development framework for oncology R&amp;D teams.
             </p>
           </div>
 
@@ -1026,22 +1024,22 @@ export function StrategyRoadmap() {
               <div className="space-y-12">
                 {[
                   {
-                    phase: "Phase 1: R&D Intelligence (Current)",
-                    title: "Pharma Pipeline De-risking",
-                    desc: "Deploying as a 'Decision Support Tool' for R&D teams. Low regulatory hurdle, immediate revenue through consulting and licensing.",
-                    status: "Active"
+                    phase: "Phase 1: Research Use Only & R&D Intelligence",
+                    title: "Pharma Pipeline De-risking (RUO)",
+                    desc: "Deploying as an investigational 'Decision Support & Trial Stratification' tool for retrospective cohort analysis and research collaboration. Not CE-marked or FDA-cleared.",
+                    status: "Active (RUO)"
                   },
                   {
-                    phase: "Phase 2: Clinical Trial Companion",
-                    title: "Prospective Trial Stratification",
-                    desc: "Integrating into Phase II/III protocols as a secondary endpoint. Benchmarking the 'Steroid Timing Simulation' engine in real-time.",
-                    status: "Q4 2026"
+                    phase: "Phase 2: Prospective Observational Validation",
+                    title: "Clinical Trial Cohort Benchmarking",
+                    desc: "Multi-center observational studies to prospectively validate the 0.84 cross-cohort benchmark and 'Steroid Timing Simulation' endpoints alongside ISO 13485 QMS rollout.",
+                    status: "2027 Target"
                   },
                   {
-                    phase: "Phase 3: SaMD Certification",
-                    title: "Class II Medical Device (FDA/EMA)",
-                    desc: "Full certification as 'Software as a Medical Device' (SaMD). Transitioning from 'Support' to 'Diagnostic support status'.",
-                    status: "2027-2028"
+                    phase: "Phase 3: Regulatory Conformity & Certification",
+                    title: "EU MDR Class IIa / EU AI Act / FDA De Novo",
+                    desc: "Formal conformity submissions as regulated Software as a Medical Device (SaMD) and High-Risk AI Clinical Decision Support.",
+                    status: "2028+ Target"
                   }
                 ].map((step, i) => (
                   <div key={i} className="flex gap-8">
@@ -1162,7 +1160,7 @@ export function StrategyRoadmap() {
                   <div className="p-4 bg-white/5 rounded-xl border border-white/10">
                     <h5 className="text-xs font-bold text-purple-300 uppercase">3. Efficacy-Safety Interlock</h5>
                     <p className="text-[11px] text-gray-400 mt-1 leading-normal">
-                      Instead of crude exclusion, we map survival AUC (0.87) alongside toxicity (92%), retaining key trial responders through targeted clinical steroid mitigation.
+                      Instead of crude exclusion, we benchmark severe irAE stratification (0.84 cross-cohort ROC-AUC) alongside efficacy preservation windows, retaining key trial responders through targeted intervention timing.
                     </p>
                   </div>
                   <div className="p-4 bg-white/5 rounded-xl border border-white/10">
@@ -1251,40 +1249,42 @@ export function StrategyRoadmap() {
             <div className="flex items-center gap-3 opacity-50 mb-4">
               <img src="/logo.svg" alt="ImmunoSentry Logo" className="h-8 w-auto grayscale" referrerPolicy="no-referrer" />
             </div>
-            <div className="flex items-center gap-6">
-              <Link to="/legal" className="text-xs font-bold text-gray-500 hover:text-indigo-600 transition-colors">
+            <div className="flex flex-wrap justify-center items-center gap-6">
+              <Link to="/legal#regulatory-status" className="text-xs font-bold text-gray-500 hover:text-indigo-600 transition-colors">
+                Regulatory &amp; RUO Status
+              </Link>
+              <Link to="/legal#privacy" className="text-xs font-bold text-gray-500 hover:text-indigo-600 transition-colors">
                 Privacy Policy
               </Link>
-              <Link to="/legal" className="text-xs font-bold text-gray-500 hover:text-indigo-600 transition-colors">
-                Terms & Conditions
+              <Link to="/legal#terms" className="text-xs font-bold text-gray-500 hover:text-indigo-600 transition-colors">
+                Terms &amp; Conditions
+              </Link>
+              <Link to="/open-access" className="text-xs font-bold text-gray-500 hover:text-indigo-600 transition-colors">
+                Open-Access Suite
               </Link>
             </div>
             <div className="flex items-center gap-4">
-              <a href="https://www.linkedin.com/company/immunosentry" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-indigo-600 transition-colors">
+              <a href="https://www.linkedin.com/company/immunosentry" target="_blank" rel="noopener noreferrer" aria-label="ImmunoSentry LinkedIn" className="text-gray-400 hover:text-indigo-600 transition-colors">
                 <Linkedin className="w-5 h-5" />
               </a>
-              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-indigo-600 transition-colors">
-                <Twitter className="w-5 h-5" />
-              </a>
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-indigo-600 transition-colors">
-                <Github className="w-5 h-5" />
-              </a>
-              <a href="https://instagram.com/immunosentry" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-indigo-600 transition-colors">
+              <a href="https://instagram.com/immunosentry" target="_blank" rel="noopener noreferrer" aria-label="ImmunoSentry Instagram" className="text-gray-400 hover:text-indigo-600 transition-colors">
                 <Instagram className="w-5 h-5" />
               </a>
             </div>
           </div>
-          <p className="text-xs text-gray-400 uppercase font-bold tracking-widest mb-4">Confidential Strategic Document</p>
-          <div className="flex justify-center gap-4 text-[10px] font-bold text-gray-300 uppercase tracking-widest mb-6">
+          <p className="text-xs text-gray-400 uppercase font-bold tracking-widest mb-4">Strategic Planning Document</p>
+          <div className="flex justify-center gap-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-6">
             <span>GDPR Principles Applied</span>
             <span>•</span>
             <span>HIPAA-Aware Architecture</span>
+            <span>•</span>
+            <span>Research Use Only (RUO)</span>
           </div>
           <p className="text-[10px] text-gray-400 max-w-md mx-auto">
-            This document contains proprietary strategic information for ImmunoSentry SAS.
+            This document contains strategic roadmap information for ImmunoSentry (pre-incorporation research initiative).
           </p>
           <p className="text-[10px] text-gray-400 mt-4">
-            © 2026 ImmunoSentry SAS · <Link to="/legal" className="hover:underline">Legal</Link>
+            © 2026 ImmunoSentry · <Link to="/legal" className="hover:underline">Legal &amp; Regulatory</Link>
           </p>
         </div>
       </footer>

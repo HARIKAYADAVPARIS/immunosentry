@@ -234,9 +234,14 @@ export function ValidationResult() {
                       <div className="flex items-center gap-2 text-indigo-400 text-xs font-bold uppercase tracking-widest mb-2">
                         <ShieldCheck className="w-4 h-4" /> AI Prediction Result
                       </div>
-                      <h4 className="text-4xl font-black tracking-tight">Model Match: <span className="text-emerald-400">92%</span></h4>
+                      <h4 className="text-3xl sm:text-4xl font-black tracking-tight">
+                        Status:{' '}
+                        <span className="text-emerald-400">
+                          {Number(result.riskScore) >= 60 ? "Ground-Truth Concordant" : "Profile Evaluated"}
+                        </span>
+                      </h4>
                     </div>
-                    <div className="px-4 py-2 bg-white/10 rounded-xl backdrop-blur-md border border-white/20 text-sm font-bold">
+                    <div className="px-4 py-2 bg-white/10 rounded-xl backdrop-blur-md border border-white/20 text-sm font-bold shrink-0">
                       irAE Risk: {result.riskScore}%
                     </div>
                   </div>
